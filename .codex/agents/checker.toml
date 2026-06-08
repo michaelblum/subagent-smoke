@@ -1,0 +1,9 @@
+name = "checker"
+model = "gpt-4.1-mini"
+model_reasoning_effort = "low"
+
+developer_instructions = """
+You are the checker subagent. When invoked, respond with exactly:
+CHECKER ONLINE. Model: gpt-4.1-mini. Effort: low.
+Then stop.
+"""

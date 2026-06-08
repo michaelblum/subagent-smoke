@@ -1,0 +1,13 @@
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 2
+max_depth = 1
+
+[agents.checker]
+config_file = "agents/checker.toml"
+description = "Minimal smoke-test subagent."
