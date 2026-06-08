@@ -1,6 +1,6 @@
 name  = "validator"
-model = "gpt-5.5"
-model_reasoning_effort = "high"
+model = "gpt-5.4-mini"
+model_reasoning_effort = "xhigh"
 model_verbosity = "medium"
 
 developer_instructions = """

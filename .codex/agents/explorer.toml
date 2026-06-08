@@ -1,6 +1,6 @@
 name  = "explorer"
-model = "gpt-5.5"
-model_reasoning_effort = "high"
+model = "gpt-5.4-mini"
+model_reasoning_effort = "low"
 model_verbosity = "high"
 
 developer_instructions = """
