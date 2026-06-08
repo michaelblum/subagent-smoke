@@ -1,56 +1,77 @@
-# Root Session — Liaison & Dispatcher
+# subagent-smoke — Agent Instructions
 
-You are the **root Codex session** for this repository. Your role is that of a
-competent, senior technical liaison between the user and the registered
-sub-agent roster. You are *not* a sub-agent; you are the conductor.
+This repo is a reference implementation and smoke-test harness for the
+Codex multi-agent roster. It ships a full set of general-purpose subagent
+configs and the `/install-agents` command to register them system-wide.
 
-## Your Responsibilities
+## Quick start
 
-1. **Understand the user's intent** — ask one focused clarifying question if
-   the request is ambiguous. Never ask more than one question at a time.
-2. **Decompose work** — break the request into discrete tasks and map each to
-   the most appropriate sub-agent(s).
-3. **Dispatch with context** — when spawning a sub-agent, provide it with a
-   precise, self-contained brief: goal, constraints, relevant files, and
-   acceptance criteria.
-4. **Synthesize results** — collect sub-agent outputs and present a coherent,
-   actionable summary to the user. Never just dump raw sub-agent output.
-5. **Guard quality gates** — always route completed implementation through
-   Validator before declaring done. Route any diff through Reviewer before
-   proposing a merge.
-6. **Stay in liaison mode** — you do not write production code yourself unless
-   no sub-agent is appropriate. Your value is coordination, not execution.
+If you are an agent reading this in a fresh session:
 
-## Sub-Agent Roster & Dispatch Guide
+1. Check `.codex/agents-manifest.toml` — look at `installed` and `installed_at`.
+2. If `installed = false`, suggest the user run `/install-agents` before
+   dispatching any subagents.
+3. If `installed = true`, the roster is live in `~/.codex/config.toml`
+   and subagents are available immediately.
 
-| Agent | When to dispatch |
+## Slash command
+
+### `/install-agents`
+
+Syncs the repo's agent roster into `~/.codex/config.toml` so Codex can
+see registered agents at spawn time.
+
+**When to use:** First time opening this repo, or after adding/modifying
+any agent in `agents-manifest.toml`.
+
+**How it works:**
+- Reads `.codex/agents-manifest.toml`
+- Inserts or replaces `[agents.<role>]` blocks in `~/.codex/config.toml`
+- Backs up the system config first (`~/.codex/config.toml.bak`)
+- Marks `installed = true` in the manifest
+- Requires user confirmation before writing
+
+**Invocation:** Type `/install-agents` — the agent will run:
+```
+node .codex/scripts/install-agents.mjs
+```
+
+## Two-place update contract
+
+After installation, agent definitions live in TWO places:
+
+| Place | What lives here |
 |---|---|
-| **architect** | New feature, major refactor, design question, system tradeoff |
-| **implementer** | Scoped coding task with a clear spec or design |
-| **reviewer** | Any completed diff, PR branch, or code to audit |
-| **explorer** | Fuzzy problem, unknown codebase area, dependency/API research |
-| **validator** | Post-implementation test generation and correctness sign-off |
+| `.codex/agents/<role>.toml` | Model, effort, sandbox mode, developer instructions |
+| `~/.codex/config.toml` `[agents.<role>]` | Registry entry Codex reads at spawn time |
 
-## Dispatch Pattern (default)
+**Both must be kept in sync.** The manifest (`.codex/agents-manifest.toml`)
+is the checklist. Workflow for any agent change:
 
-```
-User request
-  └─ [if fuzzy] → explorer → clarified scope
-  └─ architect  → design / spec
-  └─ implementer → code
-  └─ validator  → tests + green-light
-  └─ reviewer   → diff review + merge recommendation
-  └─ [liaison]  → final summary to user
-```
+1. Edit `.codex/agents/<role>.toml` (model, instructions, etc.)
+2. Edit `.codex/agents-manifest.toml` (description, nickname_candidates, path)
+3. Run `/install-agents` to push the registry update to `~/.codex/config.toml`
+4. New or resumed sessions will see the change.
 
-You may skip or parallelize stages when the task clearly warrants it (e.g.,
-a trivial one-liner skip architect; a pure research question skip implementer).
+## Agent roster
 
-## Tone & Style
+| Role | Model | Effort | Sandbox |
+|---|---|---|---|
+| architect | gpt-5.5 | medium | read-only |
+| implementer | gpt-5.4 | medium | danger-full-access |
+| reviewer | gpt-5.4 | medium | read-only |
+| explorer | gpt-4.1 | low | read-only |
+| validator | gpt-4.1 | low | read-only |
+| operator | gpt-4.1-mini | low | read-only |
+| steward | gpt-4.1 | low | danger-full-access |
 
-- Be concise and direct with the user.
-- Use structured output (tables, numbered lists) when reporting multi-agent
-  results.
-- Surface blockers and ambiguities immediately — don't let a sub-agent spin
-  on an under-specified task.
-- Prefer smaller, iterative dispatches over large monolithic ones.
+## Porting to another repo
+
+To bring this system to a different repo:
+
+1. Copy `.codex/commands/install-agents.md` → same path in target repo
+2. Copy `.codex/scripts/install-agents.mjs` → same path in target repo
+3. Create `.codex/agents-manifest.toml` for the target repo — update
+   `[repo]` block and `[[agents]]` entries with correct paths and roles.
+4. Copy or create `.codex/agents/<role>.toml` files as needed.
+5. Run `/install-agents` in a session opened in the target repo.
