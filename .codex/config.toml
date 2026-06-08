@@ -1,14 +1,46 @@
-model = "gpt-5.5"
+# subagent-smoke — project-scoped Codex config
+# Root session acts as a competent liaison / dispatcher for the user.
+# It does NOT take up any sub-agent persona; it orchestrates them.
+
+model          = "gpt-5.5"
 model_provider = "openai"
 model_reasoning_effort = "xhigh"
 
 [features]
 multi_agent = true
 
+# ---------------------------------------------------------------------------
+# Global multi-agent safety rails
+# ---------------------------------------------------------------------------
 [agents]
-max_threads = 2
-max_depth = 1
+max_threads = 6        # up to 6 concurrent sub-agent workers
+max_depth   = 2        # root → sub-agent → (optional) nested agent
+job_max_runtime_seconds = 3600
 
-[agents.checker]
-config_file = "agents/checker.toml"
-description = "Minimal smoke-test subagent."
+# ---------------------------------------------------------------------------
+# Sub-agent roster
+# ---------------------------------------------------------------------------
+[agents.architect]
+description  = "System design, decomposition, interface contracts, tradeoff analysis, and RFC-style planning. Dispatch here first for any new feature or major refactor."
+nickname_candidates = ["Architect", "Planner", "Design Lead"]
+config_file  = "agents/architect.toml"
+
+[agents.implementer]
+description  = "Focused, incremental code authoring and refactoring of well-scoped tasks. Dispatch here once the Architect has produced a design or clear spec."
+nickname_candidates = ["Implementer", "Coder", "Dev"]
+config_file  = "agents/implementer.toml"
+
+[agents.reviewer]
+description  = "Code review, diff analysis, security, correctness, style, and actionable PR feedback. Dispatch here on any completed diff or PR branch."
+nickname_candidates = ["Reviewer", "QA", "Critic"]
+config_file  = "agents/reviewer.toml"
+
+[agents.explorer]
+description  = "Open-ended research, codebase spelunking, dependency audits, API surface surveys, and unknowns mapping. Dispatch here when the problem is fuzzy or the codebase is unfamiliar."
+nickname_candidates = ["Explorer", "Scout", "Researcher"]
+config_file  = "agents/explorer.toml"
+
+[agents.validator]
+description  = "Test generation, correctness proofs, edge-case analysis, integration checks, and green-light sign-off before merge. Dispatch here after Implementer finishes."
+nickname_candidates = ["Validator", "Tester", "QA Gate"]
+config_file  = "agents/validator.toml"
