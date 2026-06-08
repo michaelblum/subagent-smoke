@@ -18,8 +18,8 @@
 # will see the updated roster.
 #
 # install state — updated automatically by /install-agents
-installed    = false
-installed_at = ""
+installed    = true
+installed_at = "2026-06-08T19:02:00Z"
 
 [repo]
 name        = "subagent-smoke"
@@ -46,7 +46,7 @@ config_file         = "/Users/Michael/Code/subagent-smoke/.codex/agents/reviewer
 
 [[agents]]
 key                 = "explorer"
-description         = "Open-ended research, codebase spelunking, dependency audits, API surface surveys, and unknowns mapping. Returns raw findings. Makes no decisions and writes no files. Dispatch here when the problem is fuzzy or the codebase is unfamiliar."
+description         = "Open-ended research, codebase spelunking, dependency audits, API surface surveys, and unknowns mapping. Returns raw findings. Makes no decisions and writes no files."
 nickname_candidates = ["Explorer", "Scout", "Researcher", "Web-crawler"]
 config_file         = "/Users/Michael/Code/subagent-smoke/.codex/agents/explorer.toml"
 

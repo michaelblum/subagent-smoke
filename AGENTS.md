@@ -60,10 +60,10 @@ is the checklist. Workflow for any agent change:
 | architect | gpt-5.5 | medium | read-only |
 | implementer | gpt-5.4 | medium | danger-full-access |
 | reviewer | gpt-5.4 | medium | read-only |
-| explorer | gpt-4.1 | low | read-only |
-| validator | gpt-4.1 | low | read-only |
-| operator | gpt-4.1-mini | low | read-only |
-| steward | gpt-4.1 | low | danger-full-access |
+| explorer | gpt-5.4-mini | low | read-only |
+| validator | gpt-5.4-mini | low | read-only |
+| operator | gpt-5.4-mini | low | read-only |
+| steward | gpt-5.4-mini | low | danger-full-access |
 
 ## Porting to another repo
 

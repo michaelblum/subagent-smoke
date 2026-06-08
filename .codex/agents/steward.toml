@@ -1,11 +1,11 @@
 # Steward Subagent
-# Routine Git/GitHub hygiene. Cheaper than Foreman; scoped to read + narrow mutations.
-# Model: gpt-4.1 - sufficient for branch/PR/ref operations
-# Effort: low - structured hygiene work, no judgment calls
+# Routine Git/GitHub hygiene. Scoped to read + narrow mutations.
+# Model: gpt-5.4-mini - fast and cheap for structured hygiene work
+# Effort: low - no judgment calls required
 
 name = "steward"
 description = "Routine Git/GitHub hygiene worker. Reads branch/ref/PR facts, performs explicitly assigned narrow mutations, and returns a compact signal packet."
-model = "gpt-4.1"
+model = "gpt-5.4-mini"
 model_reasoning_effort = "low"
 sandbox_mode = "danger-full-access"
 
