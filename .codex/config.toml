@@ -1,9 +1,11 @@
 # subagent-smoke — project-scoped Codex config
 # Root session acts as a competent liaison / dispatcher for the user.
 # It does NOT take up any sub-agent persona; it orchestrates them.
+#
+# NOTE: model_provider is blocklisted in project-local config by Codex.
+# Set it in ~/.codex/config.toml (user level) instead.
 
 model          = "gpt-5.5"
-model_provider = "openai"
 model_reasoning_effort = "xhigh"
 
 [features]
