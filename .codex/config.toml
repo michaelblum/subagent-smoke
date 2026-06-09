@@ -20,17 +20,10 @@ prevent_idle_sleep = true
 [notice]
 hide_full_access_warning = true
 
-# ---------------------------------------------------------------------------
-# Global multi-agent safety rails
-# ---------------------------------------------------------------------------
 [agents]
-max_threads             = 6
 max_depth               = 2
 job_max_runtime_seconds = 3600
 
-# ---------------------------------------------------------------------------
-# Sub-agent roster
-# ---------------------------------------------------------------------------
 [agents.architect]
 description         = "System design, decomposition, interface contracts, tradeoff analysis, and RFC-style planning. Dispatch here first for any new feature or major refactor."
 nickname_candidates = ["Architect", "Planner", "Design Lead"]
