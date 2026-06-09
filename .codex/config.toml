@@ -13,6 +13,7 @@ sandbox_mode           = "danger-full-access"
 
 [features]
 multi_agent        = true
+multi_agent_v2     = true
 guardian_approval  = true
 prevent_idle_sleep = true
 
