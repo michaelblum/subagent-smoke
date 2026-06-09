@@ -1,10 +1,3 @@
-# subagent-smoke — project-scoped Codex config
-# Root session acts as a competent liaison / dispatcher for the user.
-# It does NOT take up any sub-agent persona; it orchestrates them.
-#
-# NOTE: model_provider is blocklisted in project-local config by Codex.
-# Set it in ~/.codex/config.toml (user level) instead.
-
 model                  = "gpt-5.5"
 model_reasoning_effort = "medium"
 personality            = "pragmatic"
@@ -23,38 +16,3 @@ hide_full_access_warning = true
 [agents]
 max_depth               = 2
 job_max_runtime_seconds = 3600
-
-[agents.architect]
-description         = "System design, decomposition, interface contracts, tradeoff analysis, and RFC-style planning. Dispatch here first for any new feature or major refactor."
-nickname_candidates = ["Architect", "Planner", "Design Lead"]
-config_file         = "agents/architect.toml"
-
-[agents.implementer]
-description         = "Focused, incremental code authoring and refactoring of well-scoped tasks. Dispatch here once the Architect has produced a design or clear spec."
-nickname_candidates = ["Implementer", "Coder", "Dev"]
-config_file         = "agents/implementer.toml"
-
-[agents.reviewer]
-description         = "Code review, diff analysis, security, correctness, style, and actionable PR feedback. Dispatch here on any completed diff or PR branch."
-nickname_candidates = ["Reviewer", "QA", "Critic"]
-config_file         = "agents/reviewer.toml"
-
-[agents.explorer]
-description         = "Open-ended research, codebase spelunking, dependency audits, API surface surveys, and unknowns mapping. Dispatch here when the problem is fuzzy or the codebase is unfamiliar."
-nickname_candidates = ["Explorer", "Scout", "Researcher"]
-config_file         = "agents/explorer.toml"
-
-[agents.validator]
-description         = "Bounded verification worker. Runs named checks, inspects evidence, and reports pass/fail facts without editing files."
-nickname_candidates = ["Validator", "Tester", "QA Gate"]
-config_file         = "agents/validator.toml"
-
-[agents.operator]
-description         = "Supervised HITL inspector. Probes live surfaces, evaluates stop conditions, and returns concise evidence."
-nickname_candidates = ["Operator", "Sherpa", "User Tester"]
-config_file         = "agents/operator.toml"
-
-[agents.steward]
-description         = "Routine Git/GitHub hygiene worker. Reads branch/ref/PR facts, performs explicitly assigned narrow mutations, and returns a compact signal packet."
-nickname_candidates = ["Steward", "Github Steward", "GH Task Runner"]
-config_file         = "agents/steward.toml"
